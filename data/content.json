@@ -7,7 +7,7 @@
       "fr": "Disponible · présentiel ou télétravail",
       "en": "Available · on-site or remote"
     },
-    "cvPath": "img/cv_KODO Koffi Kévin.pdf",
+    "cvPath": "img/CV_KODO_Koffi_Kevin.pdf",
     "logoPath": "img/logo-light.png",
     "portraitPath": "img/PXL_20250112_143514289.PORTRAIT.jpg",
     "aboutImagePath": "img/1002602233.png",
@@ -25,18 +25,18 @@
     },
     "heroTitle": { "fr": "Salut, je suis", "en": "Hi, I am" },
     "heroDesc": {
-      "fr": "Développeur Full-Stack Web & Mobile Junior — BTS Génie Logiciel / Développement d'Applications, en fin de parcours Amazon Junior Software Developer. Applications web modernes, APIs RESTful (PHP / Laravel, Java) et interfaces React / Next.js.",
-      "en": "Junior Full-Stack Web & Mobile Developer — BTS Software Engineering / Application Development, completing the Amazon Junior Software Developer path. Modern web apps, RESTful APIs (PHP / Laravel, Java) and React / Next.js interfaces."
+      "fr": "Développeur full-stack web et mobile junior, diplômé d'un BTS en génie logiciel / développement d'applications, engagé dans le parcours Amazon Junior Software Developer. Applications web, APIs RESTful (PHP, Laravel, Java) et interfaces React / Next.js.",
+      "en": "Junior full-stack web and mobile developer with a BTS in software engineering / application development, on the Amazon Junior Software Developer path. Web apps, RESTful APIs (PHP, Laravel, Java) and React / Next.js interfaces."
     },
     "about": {
-      "fr": "Développeur Full-Stack Web & Mobile Junior diplômé d'un BTS en Génie Logiciel / Développement d'Applications et en fin de parcours Amazon Junior Software Developer. Doté d'une expérience pratique en entreprise, je conçois des applications web modernes, des architectures back-end robustes et des APIs RESTful avec PHP / Laravel et Java, associées à des interfaces réactives sous React et Next.js. Rigoureux et autonome, je recherche un stage de perfectionnement (en présentiel à Lomé ou en télétravail pour des équipes en France, au Canada ou à l'international).",
-      "en": "Junior Full-Stack Web & Mobile Developer with a BTS in Software Engineering / Application Development, completing the Amazon Junior Software Developer path. With hands-on company experience, I design modern web applications, robust back-end architectures and RESTful APIs with PHP / Laravel and Java, paired with reactive React and Next.js interfaces. Rigorous and autonomous, I am looking for an advanced internship (on-site in Lomé or remote for teams in France, Canada or internationally)."
+      "fr": "Développeur full-stack web et mobile junior, diplômé d'un BTS en génie logiciel / développement d'applications, engagé dans le parcours Amazon Junior Software Developer. Je conçois des applications web, des architectures back-end et des APIs RESTful avec PHP, Laravel et Java, associées à des interfaces React et Next.js. Je recherche un stage de perfectionnement, en présentiel à Lomé ou en télétravail pour des équipes en France, au Canada ou à l'international.",
+      "en": "Junior full-stack web and mobile developer with a BTS in software engineering / application development, on the Amazon Junior Software Developer path. I design web applications, back-end architectures and RESTful APIs with PHP, Laravel and Java, paired with React and Next.js interfaces. I am looking for an advanced internship, on-site in Lomé or remote for teams in France, Canada or internationally."
     }
   },
   "contact": {
     "email": "kodokoffikevin@gmail.com",
     "phone": "+228 92 54 18 40",
-    "address": "Lomé, Togo (Disponible en présentiel ou télétravail international)",
+    "address": "Lomé, Togo — présentiel ou télétravail international",
     "github": "https://github.com/triKDev-3",
     "whatsapp": "https://wa.me/22892541840",
     "linkedin": "https://www.linkedin.com/in/kévin-kodo-20a96b284",
@@ -53,7 +53,7 @@
       "color": "purple",
       "items": [
         "PHP · Laravel",
-        "Java (POO, exceptions, I/O & NIO)",
+        "Java (POO avancée, exceptions, I/O & NIO)",
         "Conception d'APIs RESTful"
       ]
     },
@@ -65,7 +65,7 @@
       "items": [
         "JavaScript (ES6+)",
         "React · Next.js",
-        "HTML5 · CSS3 · Tailwind · Bootstrap"
+        "HTML5 · CSS3 · Tailwind CSS · Bootstrap"
       ]
     },
     {
@@ -75,8 +75,7 @@
       "color": "emerald",
       "items": [
         "MySQL · PostgreSQL",
-        "SQLite · Supabase · Firebase",
-        "Modélisation & optimisation de requêtes"
+        "SQLite · Supabase · Firebase"
       ]
     },
     {
@@ -98,14 +97,14 @@
         "fr": "Parcours Amazon Junior Software Developer",
         "en": "Amazon Junior Software Developer Path"
       },
-      "place": "Certification en ligne (en cours de finalisation)",
+      "place": "2 certifications obtenues sur 7 — 3e en cours",
       "date": "2026"
     },
     {
       "id": "bts",
       "title": {
-        "fr": "BTS – Génie Logiciel / Développement d'Applications",
-        "en": "BTS – Software Engineering / Application Development"
+        "fr": "BTS — Génie logiciel / Développement d'applications",
+        "en": "BTS — Software Engineering / Application Development"
       },
       "place": "Institut Polytechnique DEFITECH, Lomé",
       "date": "2023 – 2025"
@@ -113,10 +112,10 @@
     {
       "id": "bac",
       "title": {
-        "fr": "Baccalauréat Scientifique (BAC D)",
+        "fr": "Baccalauréat scientifique (BAC D)",
         "en": "Scientific Baccalaureate (BAC D)"
       },
-      "place": "Lycée de Hédzranawoé, Lomé",
+      "place": "Lycée de Hédzranawoué, Lomé",
       "date": "2021"
     }
   ],
@@ -124,8 +123,8 @@
     {
       "id": "dktech",
       "title": {
-        "fr": "Stagiaire Développeur Web & Mobile",
-        "en": "Web & Mobile Developer Intern"
+        "fr": "Stagiaire développeur web & mobile",
+        "en": "Web & mobile developer intern"
       },
       "place": "DK-TECH, Lomé",
       "date": {
@@ -133,15 +132,15 @@
         "en": "Nov. 2025 – Feb. 2026"
       },
       "description": {
-        "fr": "Développement de fonctionnalités web et d'interfaces utilisateur réactives avec Laravel. Participation à l'optimisation des requêtes de bases de données et à la maintenance applicative. Collaboration au sein de l'équipe technique dans le respect des exigences d'organisation et de livraison.",
-        "en": "Web features and reactive UI with Laravel. Database query optimization and application maintenance. Collaboration within the tech team respecting organization and delivery requirements."
+        "fr": "Fonctionnalités web et interfaces réactives avec Laravel. Optimisation de requêtes et maintenance applicative. Travail d'équipe et respect des exigences de livraison.",
+        "en": "Web features and reactive interfaces with Laravel. Query optimization and application maintenance. Teamwork and delivery requirements."
       }
     },
     {
       "id": "teneli",
       "title": {
-        "fr": "Secrétaire Bureautique",
-        "en": "Office Secretary"
+        "fr": "Secrétaire bureautique",
+        "en": "Office secretary"
       },
       "place": "Société Teneli Afrique, Lomé",
       "date": {
@@ -149,15 +148,15 @@
         "en": "Oct. 2024 – Dec. 2024"
       },
       "description": {
-        "fr": "Gestion administrative, structuration documentaire et rédaction de correspondances professionnelles.",
+        "fr": "Gestion administrative, structuration documentaire et correspondances professionnelles.",
         "en": "Administrative management, document structuring and professional correspondence."
       }
     },
     {
       "id": "evendeur",
       "title": {
-        "fr": "Promoteur de Ventes / Chargé de Clientèle",
-        "en": "Sales Promoter / Account Manager"
+        "fr": "Promoteur de ventes / chargé de clientèle",
+        "en": "Sales promoter / account manager"
       },
       "place": "Société E-vendeur, Lomé",
       "date": {
@@ -165,8 +164,8 @@
         "en": "Aug. 2023 – Oct. 2023"
       },
       "description": {
-        "fr": "Prospection commerciale, accompagnement client et suivi rigoureux du portefeuille de clientèle.",
-        "en": "Sales prospecting, client support and rigorous customer portfolio follow-up."
+        "fr": "Prospection, accompagnement client et suivi du portefeuille.",
+        "en": "Prospecting, client support and portfolio follow-up."
       }
     }
   ],
@@ -174,10 +173,10 @@
     {
       "id": "foleni",
       "name": "Foleni",
-      "type": { "fr": "Plateforme & API", "en": "Platform & API" },
+      "type": { "fr": "Plateforme & API (soutenance BTS)", "en": "Platform & API (BTS thesis)" },
       "description": {
-        "fr": "Conception et développement d'une plateforme de gestion des files d'attente pour DK-TECH : architecture d'API RESTful sous Laravel et interface front-end moderne sous Next.js.",
-        "en": "Design and development of a queue management platform for DK-TECH: RESTful API architecture with Laravel and modern front-end interface with Next.js."
+        "fr": "Plateforme de gestion des files d'attente pour DK-TECH (projet de soutenance BTS) : architecture d'API RESTful sous Laravel et interface front-end sous Next.js.",
+        "en": "Queue management platform for DK-TECH (BTS thesis project): RESTful API architecture with Laravel and front-end interface with Next.js."
       },
       "tags": ["Laravel", "API RESTful", "Next.js"],
       "link": "https://github.com/triKDev-3",
@@ -187,12 +186,12 @@
     {
       "id": "jc-empire",
       "name": "JC-EMPIRE",
-      "type": { "fr": "Site vitrine & déploiement", "en": "Showcase site & deployment" },
+      "type": { "fr": "Site vitrine", "en": "Showcase site" },
       "description": {
-        "fr": "Création et mise en ligne complète d'un site vitrine moderne pour une marque de stylisme.",
-        "en": "Full creation and online deployment of a modern showcase website for a fashion brand."
+        "fr": "Création et mise en ligne d'un site pour une marque de stylisme.",
+        "en": "Creation and online launch of a website for a fashion brand."
       },
-      "tags": ["HTML", "CSS", "JS", "Déploiement"],
+      "tags": ["HTML", "CSS", "JS"],
       "link": "",
       "icon": "sparkles",
       "gradient": "from-rose-500/20 via-fuchsia-500/10"
@@ -202,8 +201,8 @@
       "name": "DK-TECH-TOGO",
       "type": { "fr": "Site institutionnel", "en": "Institutional site" },
       "description": {
-        "fr": "Contribution au développement et à l'intégration du site institutionnel de la plateforme technologique DK-TECH.",
-        "en": "Contribution to the development and integration of the institutional website of the DK-TECH tech platform."
+        "fr": "Contribution au développement du site de la plateforme technologique.",
+        "en": "Contribution to the development of the tech platform website."
       },
       "tags": ["Laravel", "JS"],
       "link": "https://dk-tech-togo.com/",
