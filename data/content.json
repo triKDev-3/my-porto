@@ -48,7 +48,7 @@
       "title": { "fr": "Frontend", "en": "Frontend" },
       "icon": "layout-template",
       "color": "amber",
-      "items": ["HTML5 · CSS3", "JavaScript", "React", "Angular", "Tailwind CSS"]
+      "items": ["HTML5 · CSS3", "JavaScript", "React", "Next.js", "Tailwind CSS"]
     },
     {
       "id": "backend",
@@ -127,7 +127,7 @@
       "place": "Société Teneli Afrique, Lomé",
       "date": {
         "fr": "Oct. 2024 - Déc. 2024",
-        "en": "Oct. 2024 - Dec. 2024"
+        "en": "Oct. 2024 - Déc. 2024"
       },
       "description": {
         "fr": "Gestion administrative, organisation documentaire et rédaction de correspondances.",
