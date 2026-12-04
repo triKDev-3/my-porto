@@ -1,7 +1,7 @@
 {
   "settings": {
     "adminPassword": "trikdev2026",
-    "siteTitle": "KODO Koffi Kévin | Développeur Full-Stack",
+    "siteTitle": "KODO Koffi Kévin | Développeur Full-Stack Junior",
     "available": true,
     "availableLabel": { "fr": "Disponible", "en": "Available" },
     "cvPath": "img/cv_KODO Koffi Kévin.pdf",
@@ -12,16 +12,22 @@
   },
   "profile": {
     "name": "KODO Koffi Kévin",
-    "role": { "fr": "Développeur Full-Stack Web & Mobile Junior", "en": "Junior Full-Stack Web & Mobile Developer" },
-    "badge": { "fr": "Full-Stack Web & Mobile · Disponible", "en": "Full-Stack Web & Mobile · Available" },
+    "role": {
+      "fr": "Développeur Full-Stack Junior (Laravel, Java, JavaScript, MySQL) | BTS Génie Logiciel | En parcours Amazon Junior Software Developer",
+      "en": "Junior Full-Stack Developer (Laravel, Java, JavaScript, MySQL) | BTS Software Engineering | Amazon Junior Software Developer path"
+    },
+    "badge": {
+      "fr": "Full-Stack Junior · Laravel · Java · JS · MySQL · Disponible",
+      "en": "Junior Full-Stack · Laravel · Java · JS · MySQL · Available"
+    },
     "heroTitle": { "fr": "Salut, je suis", "en": "Hi, I am" },
     "heroDesc": {
-      "fr": "Développeur Web & Mobile Junior. Je conçois des applications web modernes et des APIs RESTful avec Laravel, associées à des interfaces réactives en JavaScript / React.",
-      "en": "Junior Web & Mobile developer. I build modern web apps and RESTful APIs with Laravel, paired with reactive interfaces in JavaScript / React."
+      "fr": "Développeur Full-Stack Junior (Laravel, Java, JavaScript, MySQL). BTS Génie Logiciel — en parcours Amazon Junior Software Developer. Je conçois des applications web modernes, des APIs RESTful et des interfaces réactives.",
+      "en": "Junior Full-Stack Developer (Laravel, Java, JavaScript, MySQL). BTS in Software Engineering — on the Amazon Junior Software Developer path. I build modern web apps, RESTful APIs and reactive interfaces."
     },
     "about": {
-      "fr": "Développeur Web & Mobile Junior passionné et rigoureux, titulaire du BTS en Développement d'Applications (soutenance en cours). Fort d'une expérience pratique en entreprise, je conçois des applications web modernes et des APIs RESTful performantes avec PHP et Laravel, associées à des interfaces réactives en JavaScript. Motivé et méthodique, je mets ma réactivité au service de projets digitaux ambitieux.",
-      "en": "Passionate and rigorous Junior Web & Mobile developer, holding a BTS in Application Development (thesis in progress). With hands-on company experience, I design modern web applications and high-performance RESTful APIs with PHP and Laravel, paired with reactive JavaScript interfaces."
+      "fr": "Développeur Full-Stack Junior passionné et rigoureux, titulaire d’un BTS Génie Logiciel (Développement d’applications, IP-DEFITECH). Actuellement en parcours Amazon Junior Software Developer. Fort d’une expérience pratique en entreprise (stage DK-TECH), je conçois des applications web modernes et des APIs RESTful avec Laravel, PHP, Java et JavaScript, associées à des bases de données MySQL. Motivé et méthodique, j’allie créativité et sens de l’analyse pour apporter une réelle valeur ajoutée aux projets digitaux.",
+      "en": "Passionate and rigorous Junior Full-Stack Developer with a BTS in Software Engineering (Application Development, IP-DEFITECH). Currently on the Amazon Junior Software Developer path. With hands-on company experience (DK-TECH internship), I design modern web applications and RESTful APIs with Laravel, PHP, Java and JavaScript, paired with MySQL databases. Motivated and methodical, I combine creativity and analytical thinking to deliver real value on digital projects."
     }
   },
   "contact": {
@@ -37,21 +43,76 @@
     }
   },
   "skills": [
-    { "id": "frontend", "title": { "fr": "Frontend", "en": "Frontend" }, "icon": "layout-template", "color": "amber", "items": ["HTML5 · CSS3", "JavaScript", "React", "Tailwind CSS"] },
-    { "id": "backend", "title": { "fr": "Backend & APIs", "en": "Backend & APIs" }, "icon": "server", "color": "purple", "items": ["PHP", "Laravel", "APIs RESTful"] },
-    { "id": "database", "title": { "fr": "Base de données", "en": "Database" }, "icon": "database", "color": "emerald", "items": ["MySQL", "PostgreSQL", "SQLite · Supabase · Firebase"] },
-    { "id": "tools", "title": { "fr": "Outils & Langues", "en": "Tools & Languages" }, "icon": "wrench", "color": "orange", "items": ["Git & GitHub", "Déploiement web", "FR · EN technique · Ewe"] }
+    {
+      "id": "frontend",
+      "title": { "fr": "Frontend", "en": "Frontend" },
+      "icon": "layout-template",
+      "color": "amber",
+      "items": ["HTML5 · CSS3", "JavaScript", "React", "Angular", "Tailwind CSS"]
+    },
+    {
+      "id": "backend",
+      "title": { "fr": "Backend & APIs", "en": "Backend & APIs" },
+      "icon": "server",
+      "color": "purple",
+      "items": ["Laravel", "PHP", "Java", "APIs RESTful"]
+    },
+    {
+      "id": "database",
+      "title": { "fr": "Base de données", "en": "Database" },
+      "icon": "database",
+      "color": "emerald",
+      "items": ["MySQL", "PostgreSQL", "SQLite · Supabase · Firebase"]
+    },
+    {
+      "id": "tools",
+      "title": { "fr": "Outils & Langues", "en": "Tools & Languages" },
+      "icon": "wrench",
+      "color": "orange",
+      "items": ["Git & GitHub", "VB.NET · Turbo Pascal", "FR · EN · Ewe"]
+    }
   ],
   "education": [
-    { "id": "bts", "title": { "fr": "Développement d'applications", "en": "Application Development" }, "place": "BTS · Institut Polytechnique DEFITECH, Lomé", "date": "2023 - 2025" },
-    { "id": "bac", "title": { "fr": "Baccalauréat Scientifique", "en": "Scientific Baccalaureate" }, "place": "Lycée de Hédzranawoé, Lomé", "date": "2021" }
+    {
+      "id": "amazon",
+      "title": {
+        "fr": "Amazon Junior Software Developer",
+        "en": "Amazon Junior Software Developer"
+      },
+      "place": "Parcours / formation en cours",
+      "date": "2026 — en cours"
+    },
+    {
+      "id": "bts",
+      "title": {
+        "fr": "BTS Génie Logiciel — Développement d’applications",
+        "en": "BTS Software Engineering — Application Development"
+      },
+      "place": "Institut Polytechnique DEFITECH, Lomé",
+      "date": "2023 - 2025"
+    },
+    {
+      "id": "bac",
+      "title": {
+        "fr": "Baccalauréat Scientifique",
+        "en": "Scientific Baccalaureate"
+      },
+      "place": "Lycée de Hédzranawoé, Lomé",
+      "date": "2021"
+    }
   ],
   "experiences": [
     {
       "id": "dktech",
-      "title": { "fr": "Stagiaire Développeur Web & Mobile", "en": "Web & Mobile Developer Intern" },
+      "title": {
+        "fr": "Stagiaire Développeur Web & Mobile",
+        "en": "Web & Mobile Developer Intern"
+      },
       "place": "DK-TECH, Lomé",
-      "date": { "fr": "Nov. 2025 - Févr. 2026", "en": "Nov. 2025 - Feb. 2026" },
+      "date": {
+        "fr": "Nov. 2025 - Févr. 2026",
+        "en": "Nov. 2025 - Feb. 2026"
+      },
       "description": {
         "fr": "Développement de fonctionnalités web et d'interfaces utilisateur réactives avec Laravel. Optimisation des requêtes et maintenance applicative.",
         "en": "Web features and reactive UI with Laravel. Query optimization and app maintenance."
@@ -59,9 +120,15 @@
     },
     {
       "id": "teneli",
-      "title": { "fr": "Secrétaire Bureautique", "en": "Office Secretary" },
+      "title": {
+        "fr": "Secrétaire Bureautique",
+        "en": "Office Secretary"
+      },
       "place": "Société Teneli Afrique, Lomé",
-      "date": { "fr": "Oct. 2024 - Déc. 2024", "en": "Oct. 2024 - Dec. 2024" },
+      "date": {
+        "fr": "Oct. 2024 - Déc. 2024",
+        "en": "Oct. 2024 - Dec. 2024"
+      },
       "description": {
         "fr": "Gestion administrative, organisation documentaire et rédaction de correspondances.",
         "en": "Administrative management, document organization and correspondence."
@@ -69,9 +136,15 @@
     },
     {
       "id": "evendeur",
-      "title": { "fr": "Promoteur de Ventes / Chargé de Clientèle", "en": "Sales Promoter / Account Manager" },
+      "title": {
+        "fr": "Promoteur de Ventes / Chargé de Clientèle",
+        "en": "Sales Promoter / Account Manager"
+      },
       "place": "Société E-vendeur, Lomé",
-      "date": { "fr": "Août 2023 - Oct. 2023", "en": "Aug. 2023 - Oct. 2023" },
+      "date": {
+        "fr": "Août 2023 - Oct. 2023",
+        "en": "Aug. 2023 - Oct. 2023"
+      },
       "description": {
         "fr": "Prospection commerciale et suivi du portefeuille de la clientèle.",
         "en": "Sales prospecting and customer portfolio follow-up."

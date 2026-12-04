@@ -1,6 +1,6 @@
 # triKDev — Portfolio
 
-Portfolio de **KODO Koffi Kévin** — Développeur Full-Stack Web & Mobile Junior.
+Portfolio de **KODO Koffi Kévin** — Développeur Full-Stack Junior (Laravel, Java, JavaScript, MySQL) | BTS Génie Logiciel | En parcours Amazon Junior Software Developer.
 
 ## Live
 https://trikdev-portofolio.netlify.app
