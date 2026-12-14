@@ -30,6 +30,7 @@ async function bootApp() {
   document.getElementById("app").classList.remove("hidden");
   fillForms();
   renderListEditors();
+  refreshMediaPreviews();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -57,6 +58,7 @@ function switchTab(name) {
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === name);
   });
+  if (name === "media") refreshMediaPreviews();
 }
 
 function fillForms() {
@@ -93,6 +95,84 @@ function fillForms() {
 function setVal(id, v) {
   const el = document.getElementById(id);
   if (el) el.value = v ?? "";
+}
+
+function mediaSrc(path) {
+  if (!path) return "";
+  if (path.startsWith("data:") || path.startsWith("http") || path.startsWith("blob:")) return path;
+  return "../" + path.replace(/^\//, "");
+}
+
+function refreshMediaPreviews() {
+  const s = DATA?.settings || {};
+  const portrait = document.getElementById("prev-portrait");
+  const about = document.getElementById("prev-about");
+  const logo = document.getElementById("prev-logo");
+  if (portrait) portrait.src = mediaSrc(s.portraitPath || val("f-portrait"));
+  if (about) about.src = mediaSrc(s.aboutImagePath || val("f-aboutImg"));
+  if (logo) logo.src = mediaSrc(s.logoPath || val("f-logo"));
+  const cvPath = s.cvPath || val("f-cvPath");
+  const link = document.getElementById("cv-preview-link");
+  const label = document.getElementById("cv-label");
+  if (link && cvPath) {
+    link.href = mediaSrc(cvPath);
+    link.classList.remove("hidden");
+    if (label) label.textContent = cvPath.startsWith("data:") ? "PDF (local)" : "PDF";
+  }
+}
+
+function handleMediaFile(ev, settingsKey, previewId, inputId) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    toast("Choisis une image (JPG, PNG, WebP…)");
+    return;
+  }
+  if (file.size > 2.5 * 1024 * 1024) {
+    toast("Image trop lourde (> 2,5 Mo). Compresse-la ou utilise un chemin img/ sur GitHub.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    DATA.settings = DATA.settings || {};
+    DATA.settings[settingsKey] = dataUrl;
+    const input = document.getElementById(inputId);
+    if (input) input.value = dataUrl;
+    const prev = document.getElementById(previewId);
+    if (prev) prev.src = dataUrl;
+    toast("Image chargée — Sauver brouillon pour prévisualiser");
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleCvFile(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+    toast("Choisis un fichier PDF");
+    return;
+  }
+  if (file.size > 4 * 1024 * 1024) {
+    toast("PDF trop lourd (> 4 Mo). Uploade-le dans img/ sur GitHub et mets le chemin.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    DATA.settings = DATA.settings || {};
+    DATA.settings.cvPath = dataUrl;
+    setVal("f-cvPath", dataUrl);
+    const link = document.getElementById("cv-preview-link");
+    if (link) {
+      link.href = dataUrl;
+      link.classList.remove("hidden");
+    }
+    const label = document.getElementById("cv-label");
+    if (label) label.textContent = "PDF (local)";
+    toast("CV chargé — Sauver brouillon pour prévisualiser");
+  };
+  reader.readAsDataURL(file);
 }
 
 function collectScalar() {
@@ -356,8 +436,12 @@ function removeProject(i) {
 
 function saveDraft() {
   collectScalar();
-  localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
-  toast("Brouillon enregistré — visible sur le site (même navigateur)");
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
+    toast("Brouillon enregistré — visible sur le site (même navigateur)");
+  } catch (e) {
+    toast("Espace localStorage insuffisant (médias trop lourds). Utilise des chemins img/ + export JSON.");
+  }
 }
 
 function previewDraft() {
@@ -367,7 +451,9 @@ function previewDraft() {
 
 function exportJSON() {
   collectScalar();
-  localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
+  } catch (_) {}
   const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -382,18 +468,18 @@ function toast(msg) {
   if (!el) return;
   el.textContent = msg;
   el.classList.remove("hidden");
-  setTimeout(() => el.classList.add("hidden"), 3200);
+  setTimeout(() => el.classList.add("hidden"), 3500);
 }
 
 function esc(str) {
   return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">");
 }
 
 function escAttr(str) {
-  return esc(str).replace(/"/g, "&quot;");
+  return esc(str).replace(/"/g, """);
 }
 
 document.addEventListener("DOMContentLoaded", init);
