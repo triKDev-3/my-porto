@@ -222,11 +222,13 @@ function renderProjects(list) {
 }
 
 function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
+  const map = {
+    "&": "&" + "amp;",
+    "<": "&" + "lt;",
+    ">": "&" + "gt;",
+    '"': "&" + "quot;",
+  };
+  return String(str ?? "").replace(/[&<>"]/g, (ch) => map[ch]);
 }
 
 function observeReveals() {
