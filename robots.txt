@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Admin panel — no index
+Disallow: /admin/
+Disallow: /admin
+
+Sitemap: https://trikdev-portofolio.netlify.app/sitemap.xml
