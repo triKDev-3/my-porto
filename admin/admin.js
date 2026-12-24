@@ -19,7 +19,6 @@ async function loadRemoteData() {
 }
 
 async function loadData() {
-  // Prefer draft for editing after login; remote is source of truth for auth
   const draft = localStorage.getItem(DRAFT_KEY);
   if (draft) {
     try {
@@ -52,11 +51,9 @@ async function doLogin() {
   }
   let expected = "trikdev2026";
   try {
-    // Always validate against the published JSON (not a local draft)
     const remote = await loadRemoteData();
     expected = (remote?.settings?.adminPassword || "trikdev2026").trim();
   } catch (e) {
-    // Fallback: try draft password if network fails
     try {
       const draft = localStorage.getItem(DRAFT_KEY);
       if (draft) {
@@ -509,13 +506,13 @@ function toast(msg) {
 
 function esc(str) {
   return String(str ?? "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">");
+    .replace(/&/g, "&" + "amp;")
+    .replace(/</g, "&" + "lt;")
+    .replace(/>/g, "&" + "gt;");
 }
 
 function escAttr(str) {
-  return esc(str).replace(/"/g, """);
+  return esc(str).replace(/"/g, "&" + "quot;");
 }
 
 document.addEventListener("DOMContentLoaded", init);
