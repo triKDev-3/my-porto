@@ -12,7 +12,14 @@ async function init() {
   });
 }
 
+async function loadRemoteData() {
+  const res = await fetch("../data/content.json?_=" + Date.now());
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.json();
+}
+
 async function loadData() {
+  // Prefer draft for editing after login; remote is source of truth for auth
   const draft = localStorage.getItem(DRAFT_KEY);
   if (draft) {
     try {
@@ -20,8 +27,7 @@ async function loadData() {
       return;
     } catch (_) {}
   }
-  const res = await fetch("../data/content.json?_=" + Date.now());
-  DATA = await res.json();
+  DATA = await loadRemoteData();
 }
 
 async function bootApp() {
@@ -35,21 +41,51 @@ async function bootApp() {
 }
 
 async function doLogin() {
-  const pass = document.getElementById("login-pass").value;
-  await loadData();
-  const expected = DATA?.settings?.adminPassword || "trikdev2026";
+  const pass = (document.getElementById("login-pass")?.value || "").trim();
+  const err = document.getElementById("login-error");
+  if (!pass) {
+    if (err) {
+      err.textContent = "Saisis le mot de passe";
+      err.classList.remove("hidden");
+    }
+    return;
+  }
+  let expected = "trikdev2026";
+  try {
+    // Always validate against the published JSON (not a local draft)
+    const remote = await loadRemoteData();
+    expected = (remote?.settings?.adminPassword || "trikdev2026").trim();
+  } catch (e) {
+    // Fallback: try draft password if network fails
+    try {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft) {
+        const d = JSON.parse(draft);
+        if (d?.settings?.adminPassword) expected = String(d.settings.adminPassword).trim();
+      }
+    } catch (_) {}
+    console.warn("Login: remote content.json unreachable", e);
+  }
   if (pass === expected) {
     sessionStorage.setItem(AUTH_KEY, "1");
-    document.getElementById("login-error").classList.add("hidden");
+    if (err) err.classList.add("hidden");
     await bootApp();
   } else {
-    document.getElementById("login-error").classList.remove("hidden");
+    if (err) {
+      err.textContent = "Mot de passe incorrect";
+      err.classList.remove("hidden");
+    }
   }
 }
 
 function doLogout() {
   sessionStorage.removeItem(AUTH_KEY);
   location.reload();
+}
+
+function clearLocalDraft() {
+  localStorage.removeItem(DRAFT_KEY);
+  toast("Brouillon local effacé");
 }
 
 function switchTab(name) {
