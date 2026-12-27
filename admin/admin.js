@@ -49,27 +49,31 @@ async function doLogin() {
     }
     return;
   }
-  let expected = "trikdev2026";
+  if (err) err.classList.add("hidden");
   try {
-    const remote = await loadRemoteData();
-    expected = (remote?.settings?.adminPassword || "trikdev2026").trim();
-  } catch (e) {
-    try {
-      const draft = localStorage.getItem(DRAFT_KEY);
-      if (draft) {
-        const d = JSON.parse(draft);
-        if (d?.settings?.adminPassword) expected = String(d.settings.adminPassword).trim();
-      }
-    } catch (_) {}
-    console.warn("Login: remote content.json unreachable", e);
-  }
-  if (pass === expected) {
-    sessionStorage.setItem(AUTH_KEY, "1");
-    if (err) err.classList.add("hidden");
-    await bootApp();
-  } else {
+    const res = await fetch("/.netlify/functions/admin-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pass }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      sessionStorage.setItem(AUTH_KEY, "1");
+      await bootApp();
+      return;
+    }
     if (err) {
-      err.textContent = "Mot de passe incorrect";
+      if (data.error === "not_configured") {
+        err.textContent = "Auth non configuree (ADMIN_PASSWORD sur Netlify)";
+      } else {
+        err.textContent = "Mot de passe incorrect";
+      }
+      err.classList.remove("hidden");
+    }
+  } catch (e) {
+    console.warn("Login failed", e);
+    if (err) {
+      err.textContent = "Impossible de joindre le serveur d auth";
       err.classList.remove("hidden");
     }
   }
@@ -233,8 +237,7 @@ function collectScalar() {
   DATA.settings.logoPath = val("f-logo");
   DATA.settings.available = document.getElementById("f-available")?.checked !== false;
   DATA.settings.availableLabel = DATA.settings.availableLabel || { fr: "Disponible", en: "Available" };
-  const newPass = val("f-adminPass");
-  if (newPass) DATA.settings.adminPassword = newPass;
+  if (DATA.settings) delete DATA.settings.adminPassword;
   DATA.skills = collectSkills();
   DATA.education = collectEducation();
   DATA.experiences = collectExperiences();
@@ -256,28 +259,44 @@ function renderListEditors() {
 function renderSkillsEditor() {
   const box = document.getElementById("skills-editor");
   if (!box) return;
+  const colors = ["amber", "purple", "emerald", "orange", "blue", "rose"];
   box.innerHTML = (DATA.skills || [])
-    .map(
-      (sk, i) => "<div class=\"admin-card p-5 space-y-3\" data-skill-idx=\"" + i + "\">" +
-      "<div class=\"flex justify-between items-center\">" +
-        "<p class=\"text-sm font-semibold text-slate-300\">Competence #" + (i + 1) + "</p>" +
-        "<button onclick=\"removeSkill(" + i + ")\" class=\"text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1\"><i data-lucide=\"trash-2\" class=\"w-3.5 h-3.5\"></i> Supprimer</button>" +
-      "</div>" +
-      "<div class=\"grid grid-cols-1 md:grid-cols-3 gap-3\">" +
-        "<div><label class=\"lbl\">Titre FR</label><input class=\"field sk-title-fr\" value=\"" + escAttr(sk.title?.fr || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Titre EN</label><input class=\"field sk-title-en\" value=\"" + escAttr(sk.title?.en || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Icone Lucide</label><input class=\"field sk-icon\" value=\"" + escAttr(sk.icon || "code") + "\" placeholder=\"layout-template\" /></div>" +
-      "</div>" +
-      "<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">" +
-        "<div><label class=\"lbl\">Couleur</label>" +
-          "<select class=\"field sk-color\">" +
-            ["amber","purple","emerald","orange","blue","rose"].map(function(c){return "<option value=\""+c+"\" "+(sk.color===c?"selected":"")+">"+c+"</option>";}).join("") +
-          "</select>" +
+    .map((sk, i) => {
+      const opts = colors
+        .map((c) => "<option value=\"" + c + "\" " + (sk.color === c ? "selected" : "") + ">" + c + "</option>")
+        .join("");
+      return (
+        '<div class="admin-card p-5 space-y-3" data-skill-idx="' +
+        i +
+        '">' +
+        '<div class="flex justify-between items-center">' +
+        '<p class="text-sm font-semibold text-slate-300">Competence #' +
+        (i + 1) +
+        "</p>" +
+        '<button onclick="removeSkill(' +
+        i +
+        ')" class="text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Supprimer</button>' +
         "</div>" +
-        "<div><label class=\"lbl\">Items (un par ligne)</label><textarea class=\"field sk-items\" rows=\"3\">" + esc((sk.items||[]).join("\n")) + "</textarea></div>" +
-      "</div>" +
-    "</div>"
-    )
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+        '<div><label class="lbl">Titre FR</label><input class="field sk-title-fr" value="' +
+        escAttr(sk.title?.fr || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Titre EN</label><input class="field sk-title-en" value="' +
+        escAttr(sk.title?.en || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Icone Lucide</label><input class="field sk-icon" value="' +
+        escAttr(sk.icon || "code") +
+        '" placeholder="layout-template" /></div>' +
+        "</div>" +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div><label class="lbl">Couleur</label><select class="field sk-color">' +
+        opts +
+        "</select></div>" +
+        '<div><label class="lbl">Items (un par ligne)</label><textarea class="field sk-items" rows="3">' +
+        esc((sk.items || []).join("\n")) +
+        "</textarea></div></div></div>"
+      );
+    })
     .join("");
 }
 
@@ -310,20 +329,33 @@ function renderEducationEditor() {
   const box = document.getElementById("education-editor");
   if (!box) return;
   box.innerHTML = (DATA.education || [])
-    .map(
-      (e, i) => "<div class=\"admin-card p-5 space-y-3\" data-edu-idx=\"" + i + "\">" +
-      "<div class=\"flex justify-between items-center\">" +
-        "<p class=\"text-sm font-semibold text-slate-300\">Formation #" + (i + 1) + "</p>" +
-        "<button onclick=\"removeEducation(" + i + ")\" class=\"text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1\"><i data-lucide=\"trash-2\" class=\"w-3.5 h-3.5\"></i> Supprimer</button>" +
-      "</div>" +
-      "<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">" +
-        "<div><label class=\"lbl\">Titre FR</label><input class=\"field ed-title-fr\" value=\"" + escAttr(e.title?.fr || e.title || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Titre EN</label><input class=\"field ed-title-en\" value=\"" + escAttr(e.title?.en || "") + "\" /></div>" +
-        "<div class=\"md:col-span-2\"><label class=\"lbl\">Etablissement / lieu</label><input class=\"field ed-place\" value=\"" + escAttr(e.place || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Dates</label><input class=\"field ed-date\" value=\"" + escAttr(typeof e.date === "string" ? e.date : e.date?.fr || "") + "\" /></div>" +
-      "</div>" +
-    "</div>"
-    )
+    .map((e, i) => {
+      return (
+        '<div class="admin-card p-5 space-y-3" data-edu-idx="' +
+        i +
+        '">' +
+        '<div class="flex justify-between items-center">' +
+        '<p class="text-sm font-semibold text-slate-300">Formation #' +
+        (i + 1) +
+        "</p>" +
+        '<button onclick="removeEducation(' +
+        i +
+        ')" class="text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Supprimer</button></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div><label class="lbl">Titre FR</label><input class="field ed-title-fr" value="' +
+        escAttr(e.title?.fr || e.title || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Titre EN</label><input class="field ed-title-en" value="' +
+        escAttr(e.title?.en || "") +
+        '" /></div>' +
+        '<div class="md:col-span-2"><label class="lbl">Etablissement / lieu</label><input class="field ed-place" value="' +
+        escAttr(e.place || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Dates</label><input class="field ed-date" value="' +
+        escAttr(typeof e.date === "string" ? e.date : e.date?.fr || "") +
+        '" /></div></div></div>'
+      );
+    })
     .join("");
 }
 
@@ -355,23 +387,42 @@ function renderExperiencesEditor() {
   const box = document.getElementById("experiences-editor");
   if (!box) return;
   box.innerHTML = (DATA.experiences || [])
-    .map(
-      (e, i) => "<div class=\"admin-card p-5 space-y-3\" data-exp-idx=\"" + i + "\">" +
-      "<div class=\"flex justify-between items-center\">" +
-        "<p class=\"text-sm font-semibold text-slate-300\">Experience #" + (i + 1) + "</p>" +
-        "<button onclick=\"removeExperience(" + i + ")\" class=\"text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1\"><i data-lucide=\"trash-2\" class=\"w-3.5 h-3.5\"></i> Supprimer</button>" +
-      "</div>" +
-      "<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">" +
-        "<div><label class=\"lbl\">Poste FR</label><input class=\"field xp-title-fr\" value=\"" + escAttr(e.title?.fr || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Poste EN</label><input class=\"field xp-title-en\" value=\"" + escAttr(e.title?.en || "") + "\" /></div>" +
-        "<div class=\"md:col-span-2\"><label class=\"lbl\">Entreprise / lieu</label><input class=\"field xp-place\" value=\"" + escAttr(e.place || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Dates FR</label><input class=\"field xp-date-fr\" value=\"" + escAttr(e.date?.fr || (typeof e.date === "string" ? e.date : "") || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Dates EN</label><input class=\"field xp-date-en\" value=\"" + escAttr(e.date?.en || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Description FR</label><textarea class=\"field xp-desc-fr\" rows=\"2\">" + esc(e.description?.fr || "") + "</textarea></div>" +
-        "<div><label class=\"lbl\">Description EN</label><textarea class=\"field xp-desc-en\" rows=\"2\">" + esc(e.description?.en || "") + "</textarea></div>" +
-      "</div>" +
-    "</div>"
-    )
+    .map((e, i) => {
+      return (
+        '<div class="admin-card p-5 space-y-3" data-exp-idx="' +
+        i +
+        '">' +
+        '<div class="flex justify-between items-center">' +
+        '<p class="text-sm font-semibold text-slate-300">Experience #' +
+        (i + 1) +
+        "</p>" +
+        '<button onclick="removeExperience(' +
+        i +
+        ')" class="text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Supprimer</button></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div><label class="lbl">Poste FR</label><input class="field xp-title-fr" value="' +
+        escAttr(e.title?.fr || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Poste EN</label><input class="field xp-title-en" value="' +
+        escAttr(e.title?.en || "") +
+        '" /></div>' +
+        '<div class="md:col-span-2"><label class="lbl">Entreprise / lieu</label><input class="field xp-place" value="' +
+        escAttr(e.place || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Dates FR</label><input class="field xp-date-fr" value="' +
+        escAttr(e.date?.fr || (typeof e.date === "string" ? e.date : "") || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Dates EN</label><input class="field xp-date-en" value="' +
+        escAttr(e.date?.en || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Description FR</label><textarea class="field xp-desc-fr" rows="2">' +
+        esc(e.description?.fr || "") +
+        "</textarea></div>" +
+        '<div><label class="lbl">Description EN</label><textarea class="field xp-desc-en" rows="2">' +
+        esc(e.description?.en || "") +
+        "</textarea></div></div></div>"
+      );
+    })
     .join("");
 }
 
@@ -409,25 +460,48 @@ function renderProjectsEditor() {
   const box = document.getElementById("projects-editor");
   if (!box) return;
   box.innerHTML = (DATA.projects || [])
-    .map(
-      (pr, i) => "<div class=\"admin-card p-5 space-y-3\" data-pr-idx=\"" + i + "\">" +
-      "<div class=\"flex justify-between items-center\">" +
-        "<p class=\"text-sm font-semibold text-slate-300\">Projet #" + (i + 1) + "</p>" +
-        "<button onclick=\"removeProject(" + i + ")\" class=\"text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1\"><i data-lucide=\"trash-2\" class=\"w-3.5 h-3.5\"></i> Supprimer</button>" +
-      "</div>" +
-      "<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">" +
-        "<div><label class=\"lbl\">Nom</label><input class=\"field pr-name\" value=\"" + escAttr(pr.name || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Icone Lucide</label><input class=\"field pr-icon\" value=\"" + escAttr(pr.icon || "folder") + "\" /></div>" +
-        "<div><label class=\"lbl\">Type FR</label><input class=\"field pr-type-fr\" value=\"" + escAttr(pr.type?.fr || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Type EN</label><input class=\"field pr-type-en\" value=\"" + escAttr(pr.type?.en || "") + "\" /></div>" +
-        "<div><label class=\"lbl\">Description FR</label><textarea class=\"field pr-desc-fr\" rows=\"2\">" + esc(pr.description?.fr || "") + "</textarea></div>" +
-        "<div><label class=\"lbl\">Description EN</label><textarea class=\"field pr-desc-en\" rows=\"2\">" + esc(pr.description?.en || "") + "</textarea></div>" +
-        "<div><label class=\"lbl\">Tags (virgules)</label><input class=\"field pr-tags\" value=\"" + escAttr((pr.tags || []).join(", ")) + "\" /></div>" +
-        "<div><label class=\"lbl\">Lien (URL)</label><input class=\"field pr-link\" value=\"" + escAttr(pr.link || "") + "\" /></div>" +
-        "<div class=\"md:col-span-2\"><label class=\"lbl\">Gradient Tailwind</label><input class=\"field pr-grad\" value=\"" + escAttr(pr.gradient || "") + "\" /></div>" +
-      "</div>" +
-    "</div>"
-    )
+    .map((pr, i) => {
+      return (
+        '<div class="admin-card p-5 space-y-3" data-pr-idx="' +
+        i +
+        '">' +
+        '<div class="flex justify-between items-center">' +
+        '<p class="text-sm font-semibold text-slate-300">Projet #' +
+        (i + 1) +
+        "</p>" +
+        '<button onclick="removeProject(' +
+        i +
+        ')" class="text-rose-400 hover:text-rose-300 text-xs flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Supprimer</button></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div><label class="lbl">Nom</label><input class="field pr-name" value="' +
+        escAttr(pr.name || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Icone Lucide</label><input class="field pr-icon" value="' +
+        escAttr(pr.icon || "folder") +
+        '" /></div>' +
+        '<div><label class="lbl">Type FR</label><input class="field pr-type-fr" value="' +
+        escAttr(pr.type?.fr || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Type EN</label><input class="field pr-type-en" value="' +
+        escAttr(pr.type?.en || "") +
+        '" /></div>' +
+        '<div><label class="lbl">Description FR</label><textarea class="field pr-desc-fr" rows="2">' +
+        esc(pr.description?.fr || "") +
+        "</textarea></div>" +
+        '<div><label class="lbl">Description EN</label><textarea class="field pr-desc-en" rows="2">' +
+        esc(pr.description?.en || "") +
+        "</textarea></div>" +
+        '<div><label class="lbl">Tags (virgules)</label><input class="field pr-tags" value="' +
+        escAttr((pr.tags || []).join(", ")) +
+        '" /></div>' +
+        '<div><label class="lbl">Lien (URL)</label><input class="field pr-link" value="' +
+        escAttr(pr.link || "") +
+        '" /></div>' +
+        '<div class="md:col-span-2"><label class="lbl">Gradient Tailwind</label><input class="field pr-grad" value="' +
+        escAttr(pr.gradient || "") +
+        '" /></div></div></div>'
+      );
+    })
     .join("");
 }
 
