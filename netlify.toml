@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Definir ADMIN_PASSWORD dans Netlify UI → Site configuration → Environment variables
+# Ne jamais committer le mot de passe dans Git.
