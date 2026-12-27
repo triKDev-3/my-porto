@@ -1,6 +1,6 @@
 {
   "settings": {
-    "siteTitle": "KODO Koffi Kévin | Développeur Full-Stack Web & Mobile Junior",
+    "siteTitle": "KODO Koffi Kévin · Développeur Full-Stack Junior",
     "available": true,
     "availableLabel": {
       "fr": "Disponible · présentiel ou télétravail",
@@ -50,43 +50,28 @@
       "title": { "fr": "Back-end & APIs", "en": "Back-end & APIs" },
       "icon": "server",
       "color": "purple",
-      "items": [
-        "PHP · Laravel",
-        "Java (POO avancée, exceptions, I/O & NIO)",
-        "Conception d'APIs RESTful"
-      ]
+      "items": ["PHP · Laravel", "Java (POO avancée, exceptions, I/O & NIO)", "Conception d'APIs RESTful"]
     },
     {
       "id": "frontend",
       "title": { "fr": "Front-end & UI", "en": "Front-end & UI" },
       "icon": "layout-template",
       "color": "amber",
-      "items": [
-        "JavaScript (ES6+)",
-        "React · Next.js",
-        "HTML5 · CSS3 · Tailwind CSS · Bootstrap"
-      ]
+      "items": ["JavaScript (ES6+)", "React · Next.js", "HTML5 · CSS3 · Tailwind CSS · Bootstrap"]
     },
     {
       "id": "database",
       "title": { "fr": "Bases de données", "en": "Databases" },
       "icon": "database",
       "color": "emerald",
-      "items": [
-        "MySQL · PostgreSQL",
-        "SQLite · Supabase · Firebase"
-      ]
+      "items": ["MySQL · PostgreSQL", "SQLite · Supabase · Firebase"]
     },
     {
       "id": "tools",
       "title": { "fr": "Outils, réseau & langues", "en": "Tools, network & languages" },
       "icon": "wrench",
       "color": "orange",
-      "items": [
-        "Git · GitHub · déploiement web",
-        "Notions MikroTik / portail captif",
-        "FR · EN technique · Éwé"
-      ]
+      "items": ["Git · GitHub · déploiement web", "Notions MikroTik / portail captif", "FR · EN technique · Éwé"]
     }
   ],
   "education": [
